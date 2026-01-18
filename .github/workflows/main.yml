@@ -4,17 +4,16 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4 # تحديث للإصدار 4
       - name: Install Python
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5 # تحديث للإصدار 5
         with: {python-version: '3.9'}
       - name: Install Libs
         run: pip install opencv-python numpy pyautogui pyinstaller wmi pywin32
       - name: Create EXE
         run: pyinstaller --onefile --windowed --name "Mida_Pro_System" main.py
       - name: Upload EXE
-        uses: actions/upload-artifact@v2
+        uses: actions/upload-artifact@v4 # هنا حل المشكلة (تغيير v2 لـ v4)
         with:
           name: MidaProgram
           path: dist/Mida_Pro_System.exe
-          
