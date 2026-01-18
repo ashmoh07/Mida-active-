@@ -1,0 +1,20 @@
+name: Build Mida System
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install Python
+        uses: actions/setup-python@v2
+        with: {python-version: '3.9'}
+      - name: Install Libs
+        run: pip install opencv-python numpy pyautogui pyinstaller wmi pywin32
+      - name: Create EXE
+        run: pyinstaller --onefile --windowed --name "Mida_Pro_System" main.py
+      - name: Upload EXE
+        uses: actions/upload-artifact@v2
+        with:
+          name: MidaProgram
+          path: dist/Mida_Pro_System.exe
+          
